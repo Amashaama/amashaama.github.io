@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amasha (@amashaama) — Developer Portfolio</title>
+  <meta name="description" content="Developer portfolio of Amasha (@amashaama) — projects, skills, and open-source work." />
+  <meta property="og:title" content="Amasha (@amashaama) — Developer Portfolio" />
+  <meta property="og:description" content="Explore projects, skills, and software engineering work by @amashaama." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#09090b" />
+
+  <!-- Fonts: Space Grotesk (display) + Inter (UI/body) + JetBrains Mono (code/meta) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Background visual layers -->
+  <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-dot"></span>
+        <span class="mono" id="nav-handle">amashaama</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cmd-trigger mono" id="cmd-trigger" aria-label="Open command palette (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span>Search</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <a id="nav-github-link" href="https://github.com/amashaama" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.835 2.807 1.305 3.492.998.108-.776.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 3.003-.404c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.653 1.652.242 2.873.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <h1 class="hero-title">
+            <span class="text-gradient" id="hero-name">Shivoni Amasha</span>
+            <span class="hero-role">
+              <span id="hero-role">Software Engineering Undergraduate</span><span class="type-cursor" aria-hidden="true"></span>
+            </span>
+          </h1>
+
+          <p class="hero-tagline" id="hero-tagline">
+            Final-year BSc (Hons) Software Engineering student at JIAT. I build Android apps, backend services, and web applications using Java, PHP, TypeScript, and MySQL.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Contact</a>
+          </div>
+        </div>
+
+        <!-- Live GitHub Profile Card -->
+        <aside class="profile-card glow-card tilt-card reveal" id="profile-card" aria-label="GitHub profile summary">
+          <div class="window-bar" aria-hidden="true">
+            <span class="win-dot win-red"></span>
+            <span class="win-dot win-yellow"></span>
+            <span class="win-dot win-green"></span>
+            <span class="window-title mono">github.com/amashaama</span>
+          </div>
+          <div class="profile-card-header">
+            <img
+              id="gh-avatar"
+              class="profile-avatar"
+              src="https://github.com/amashaama.png"
+              alt="GitHub avatar for amashaama"
+              width="72"
+              height="72"
+            />
+            <div class="profile-meta">
+              <div class="profile-name" id="gh-name">Amasha</div>
+              <a id="gh-handle-link" href="https://github.com/amashaama" target="_blank" rel="noopener noreferrer" class="mono profile-handle">@amashaama</a>
+            </div>
+          </div>
+
+          <p class="profile-bio" id="gh-bio">
+            Building clean software and exploring modern web development.
+          </p>
+
+          <div class="profile-stats">
+            <div class="stat">
+              <span class="stat-value mono" id="stat-repos">—</span>
+              <span class="stat-label">Public Repos</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value mono" id="stat-followers">—</span>
+              <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value mono" id="stat-stars">—</span>
+              <span class="stat-label">Total Stars</span>
+            </div>
+          </div>
+
+          <!-- Live GitHub Language Breakdown Bar -->
+          <div class="lang-breakdown" id="lang-breakdown" hidden>
+            <div class="lang-bar" id="lang-bar" aria-label="Primary repository languages"></div>
+            <div class="lang-legend mono" id="lang-legend"></div>
+          </div>
+
+          <div class="profile-footer">
+            <span class="profile-location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span id="gh-location">Remote / Worldwide</span>
+            </span>
+            <span class="sync-badge mono" id="sync-status">github.com</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Infinite Tech Stack Marquee -->
+    <div class="marquee-wrap" aria-label="Core technologies">
+      <div class="marquee-track">
+        <div class="marquee-group mono">
+          <span>Java</span><span class="sep">✦</span>
+          <span>Android</span><span class="sep">✦</span>
+          <span>TypeScript</span><span class="sep">✦</span>
+          <span>PHP</span><span class="sep">✦</span>
+          <span>MySQL</span><span class="sep">✦</span>
+          <span>JavaScript</span><span class="sep">✦</span>
+          <span>HTML5</span><span class="sep">✦</span>
+          <span>CSS3</span><span class="sep">✦</span>
+          <span>REST APIs</span><span class="sep">✦</span>
+          <span>Git &amp; GitHub</span><span class="sep">✦</span>
+        </div>
+        <div class="marquee-group mono" aria-hidden="true">
+          <span>Java</span><span class="sep">✦</span>
+          <span>Android</span><span class="sep">✦</span>
+          <span>TypeScript</span><span class="sep">✦</span>
+          <span>PHP</span><span class="sep">✦</span>
+          <span>MySQL</span><span class="sep">✦</span>
+          <span>JavaScript</span><span class="sep">✦</span>
+          <span>HTML5</span><span class="sep">✦</span>
+          <span>CSS3</span><span class="sep">✦</span>
+          <span>REST APIs</span><span class="sep">✦</span>
+          <span>Git &amp; GitHub</span><span class="sep">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="section container">
+      <div class="section-header reveal">
+        <h2>About</h2>
+      </div>
+
+      <div class="about-grid reveal">
+        <div class="about-text glow-card" id="about-paragraphs"></div>
+
+        <div class="about-highlights">
+          <div class="highlight-card glow-card">
+            <span class="mono highlight-label">CURRENTLY</span>
+            <h3>BSc (Hons) Software Engineering</h3>
+            <p>Completing my Software Engineering degree at JIAT (expected graduation: 2027) and building full-stack and mobile projects.</p>
+          </div>
+          <div class="highlight-card glow-card">
+            <span class="mono highlight-label">CORE AREAS</span>
+            <h3>Mobile, Web & Databases</h3>
+            <p>Hands-on experience building Android applications, web interfaces, REST backends, and MySQL database systems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section container">
+      <div class="section-header-row reveal">
+        <div class="section-header">
+          <h2>Projects</h2>
+        </div>
+
+        <div class="projects-controls">
+          <div class="search-box">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="project-search" placeholder="Filter projects..." aria-label="Search projects" />
+          </div>
+          <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects by language">
+            <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">All</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <!-- Populated dynamically by script.js -->
+      </div>
+
+      <div class="section-cta reveal">
+        <a id="view-all-repos" href="https://github.com/amashaama?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          View all on GitHub ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section container">
+      <div class="section-header reveal">
+        <h2>Skills</h2>
+      </div>
+
+      <div class="skills-grid" id="skills-grid">
+        <!-- Populated dynamically by script.js -->
+      </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section id="experience" class="section container">
+      <div class="section-header reveal">
+        <h2>Education & Certifications</h2>
+      </div>
+
+      <div class="timeline" id="experience-timeline">
+        <!-- Populated dynamically by script.js -->
+      </div>
+
+      <div class="certs-subsection reveal" id="certifications-wrapper" hidden>
+        <h3 class="subsection-title mono">Accredited Diplomas</h3>
+        <div class="certs-grid" id="certifications-grid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+      <div class="contact-card reveal">
+        <h2>Get in Touch</h2>
+        <p class="contact-subtext">
+          Feel free to reach out via email or connect with me on GitHub.
+        </p>
+
+        <div class="contact-actions">
+          <a id="contact-email-btn" href="mailto:shivoniamasha19@gmail.com" class="btn btn-primary">
+            Email Me
+          </a>
+          <button type="button" id="copy-email-btn" class="btn btn-secondary">
+            Copy Email
+          </button>
+        </div>
+
+        <div class="social-row" id="social-links">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="mono"><span id="footer-name">Shivoni Amasha</span> · Kandy, Sri Lanka</p>
+      <p class="mono footer-year">© <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmd-modal" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="cmd-input" placeholder="Jump to section, search projects, or copy email..." autocomplete="off" />
+        <kbd class="mono">ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results" role="listbox"></div>
+      <div class="cmd-footer mono">
+        <span>↑↓ navigate</span>
+        <span>↵ select</span>
+        <span>esc close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Quick-Inspect Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden>
+    <div class="project-dialog" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+      <div class="pm-header">
+        <div>
+          <span class="pm-lang mono" id="pm-lang"></span>
+          <h3 id="pm-title"></h3>
+        </div>
+        <button type="button" class="icon-close" id="pm-close" aria-label="Close project details">✕</button>
+      </div>
+      <p class="pm-desc" id="pm-desc"></p>
+      <div class="pm-topics" id="pm-topics"></div>
+      <div class="pm-stats mono" id="pm-stats"></div>
+      <div class="pm-actions">
+        <a id="pm-github" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Repository ↗</a>
+        <a id="pm-demo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" hidden>Live Demo ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to top button -->
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" hidden>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
